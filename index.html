@@ -69,6 +69,59 @@
             <button id="fetch-button" type="button">Fetch Photos</button>
         </section>
 
+        <section class="manual-card">
+            <details>
+                <summary>How to Use & Setup Guide</summary>
+                <div class="manual-content">
+                    <h3>Why is a Proxy Required?</h3>
+                    <p>For security, your X API Bearer Token must be kept secret. This application is a "client-side" tool, meaning all its code runs in your browser. If the token were here, anyone could see it. The proxy acts as a secure middleman: your browser talks to your proxy, and your proxy secretly adds the token before talking to the X API.</p>
+                    
+                    <h3>Step 1: Get Your X API Keys</h3>
+                    <p>Go to the <a href="https://developer.x.com/en/portal/dashboard" target="_blank" rel="noopener noreferrer">X Developer Portal</a>, create a new Project and an App within it. Go to your App's "Keys and tokens" tab and get your <strong>Bearer Token</strong>.</p>
+
+                    <h3>Step 2: Configure Your Reverse Proxy</h3>
+                    <p>You need a server that can act as a reverse proxy. This example uses Nginx, which is common on platforms like CloudPanel. In your proxy server's configuration (e.g., the "Vhost" tab in CloudPanel), use the following template. <strong>Replace the values in `[...]` with your own.</strong></p>
+                    <pre><code>server {
+    listen 443 ssl http2;
+    server_name [your-proxy-domain.com];
+
+    # Add your SSL certificate and log paths here
+
+    location / {
+        try_files $uri @reverse_proxy;
+    }
+
+    location @reverse_proxy {
+        # 1. The destination API
+        proxy_pass https://api.twitter.com;
+
+        # 2. Allow requests from your web app (CORS)
+        add_header 'Access-Control-Allow-Origin' '[URL_OF_YOUR_WEB_APP]' always;
+
+        # 3. Add required headers and YOUR SECRET TOKEN
+        proxy_set_header Host api.twitter.com;
+        proxy_set_header Authorization "Bearer [YOUR_BEARER_TOKEN_HERE]";
+
+        # --- Standard proxy headers ---
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}</code></pre>
+
+                    <h3>Step 3: Use the App</h3>
+                    <ol>
+                        <li>Enter the X account handle you want to search.</li>
+                        <li>Enter the full URL of the proxy you just configured (e.g., `https://your-proxy-domain.com`).</li>
+                        <li>Select the date range and other options.</li>
+                        <li>Click "Fetch Photos" and monitor the progress.</li>
+                    </ol>
+                </div>
+            </details>
+        </section>
+
         <div id="actionable-error-message" class="error-message-box"></div>
 
         <section class="status-section" aria-live="polite">

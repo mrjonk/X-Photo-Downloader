@@ -48,7 +48,7 @@ p {
     font-size: 1.1rem;
 }
 
-.config-card {
+.config-card, .manual-card {
     background-color: var(--card-background);
     padding: 2rem;
     border-radius: var(--border-radius);
@@ -61,6 +61,12 @@ h2 {
     margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 0.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .form-grid {
@@ -365,6 +371,34 @@ details > summary {
     font-weight: bold;
     word-break: break-all;
     border-radius: var(--border-radius);
+}
+
+.manual-card {
+    padding: 0; /* Remove padding from the card itself */
+}
+.manual-card summary {
+    padding: 1.5rem 2rem; /* Add padding to the summary */
+    font-size: 1.2rem;
+}
+.manual-content {
+    padding: 0 2rem 2rem 2rem; /* Add padding to the content */
+}
+.manual-content pre {
+    background-color: #e9ecef;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+.manual-content code {
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+}
+.manual-content ol {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+}
+.manual-content li {
+    margin-bottom: 0.5rem;
 }
 
 footer {

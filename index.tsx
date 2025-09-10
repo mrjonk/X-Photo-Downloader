@@ -487,19 +487,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (errorMessage === 'X_API_UNAUTHORIZED') {
                 actionableErrorDiv.innerHTML = `<strong>Authentication Failed (401)</strong>
-                <p>The X API rejected your request because the Bearer Token is invalid or missing.</p>
+                <p>The X API rejected your request because the Bearer Token is invalid or missing from your proxy.</p>
                 <div class="troubleshooting-step">
-                  <h3>Check your Vhost Configuration</h3>
-                  <p>This error means your proxy server is not adding the correct <code>Authorization</code> header.</p>
-                  <ol>
-                      <li>Go to the <strong>Vhost</strong> tab in CloudPanel.</li>
-                      <li>Find the line: <code>proxy_set_header Authorization "Bearer YOUR_BEARER_TOKEN_HERE";</code></li>
-                      <li>Ensure you have replaced <code>YOUR_BEARER_TOKEN_HERE</code> with your actual, valid Bearer Token.</li>
-                      <li>Save the Vhost and try again.</li>
-                  </ol>
+                  <h3>Check your Proxy Configuration</h3>
+                  <p>This error means your proxy server is not adding the correct <code>Authorization</code> header. Please review the <strong>Setup Guide</strong> on this page and ensure your proxy configuration includes the line to add your Bearer Token.</p>
                 </div>`;
                 actionableErrorDiv.style.display = 'block';
-                log("Authentication failed. Check the Bearer Token in your proxy's Vhost configuration.", 'ERROR');
+                log("Authentication failed. Check the Bearer Token in your proxy configuration.", 'ERROR');
                 statusMessage.textContent = 'Error: Authentication failed.';
             
             } else if (errorMessage === 'X_API_CLIENT_FORBIDDEN') {
@@ -530,16 +524,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 statusMessage.textContent = 'Error: Invalid API access level.';
 
             } else if (errorMessage === 'CORS_ERROR') {
-                const appOrigin = window.location.origin;
-                const proxyUrlValue = proxyUrlInput.value.trim() || 'your-proxy-url';
-                 actionableErrorDiv.innerHTML = `<strong>CORS Troubleshooting: Your proxy is not configured correctly.</strong>
+                 actionableErrorDiv.innerHTML = `<strong>CORS Error: Your proxy is not configured correctly.</strong>
                 <p>This is a server configuration issue. Your proxy must be configured to allow requests from this web app.</p>
                  <div class="troubleshooting-step">
-                  <h3>Check your Vhost Configuration</h3>
-                  <p>Ensure your Vhost configuration in CloudPanel contains the correct <code>add_header 'Access-Control-Allow-Origin' ...</code> directive pointing to <code>${appOrigin}</code>.</p>
+                  <h3>Check your Proxy Configuration</h3>
+                  <p>Ensure your proxy configuration contains the correct <code>Access-Control-Allow-Origin</code> header pointing to this app's domain. Please see the <strong>Setup Guide</strong> on this page for a complete example.</p>
                 </div>`;
                 actionableErrorDiv.style.display = 'block';
-                log('Request failed due to a CORS policy error. See the troubleshooting guide above.', 'ERROR');
+                log('Request failed due to a CORS policy error. Check your proxy configuration.', 'ERROR');
                 statusMessage.textContent = 'Error: Proxy configuration issue.';
             } else if (errorMessage === 'RATE_LIMIT_HARD_STOP') {
                 statusMessage.textContent = 'Rate limit reached. Please wait 15 minutes.';
