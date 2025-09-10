@@ -1,0 +1,427 @@
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --background-color: #f4f7f9;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --light-text-color: #666;
+    --border-color: #dee2e6;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+}
+
+header {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: var(--light-text-color);
+    font-size: 1.1rem;
+}
+
+.config-card {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.form-group small {
+    font-size: 0.8rem;
+    color: var(--light-text-color);
+    margin-top: 0.25rem;
+}
+
+.form-group small code {
+    background-color: #e9ecef;
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.options {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+input[type="checkbox"] {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.endpoint-selector {
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+.endpoint-selector > label {
+    margin-bottom: 1rem;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.endpoint-selector .radio-group {
+    margin-bottom: 0.25rem;
+}
+
+.endpoint-selector small {
+    margin-left: 1.7em;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+input[type="radio"] {
+    width: 1.2em;
+    height: 1.2em;
+    accent-color: var(--primary-color);
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.error-message-box {
+    display: none; /* Hidden by default, controlled by JS */
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 1.5rem;
+    border: 1px solid #ffeeba;
+    border-radius: var(--border-radius);
+}
+
+.error-message-box p {
+    color: #856404;
+    font-size: 1rem;
+}
+
+.error-message-box a {
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.error-message-box code {
+    background-color: #e9d184;
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+}
+
+.error-message-box ol {
+    text-align: left; 
+    margin: 1rem 0;
+    padding-left: 1rem;
+}
+
+.status-section {
+    background-color: var(--card-background);
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #e9ecef;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    height: 10px;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background-color: var(--success-color);
+    transition: width 0.3s ease-in-out;
+}
+
+.status-text {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: var(--light-text-color);
+}
+
+#log {
+    background-color: #2b2b2b;
+    color: #f1f1f1;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85rem;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+details > summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.results-section {
+    display: none; /* Hidden by default */
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+#results-controls {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+#results-controls > button {
+    width: auto; /* Override the default 100% width */
+    padding: 0.8rem 1.5rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.gallery .placeholder {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.gallery a {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gallery a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.troubleshooting-step {
+    border: 1px solid #e9d184;
+    border-radius: var(--border-radius);
+    padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    background-color: #fff9e6;
+    text-align: left;
+}
+
+.troubleshooting-step h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: #664d03;
+}
+
+.troubleshooting-step ol {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.troubleshooting-step li {
+    margin-bottom: 0.5rem;
+}
+
+.troubleshooting-step code {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background-color: #e9ecef;
+    border: 1px solid #ccc;
+    color: var(--text-color);
+    font-weight: bold;
+    word-break: break-all;
+    border-radius: var(--border-radius);
+}
+
+footer {
+    text-align: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+}
+
+.rate-limit-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none; /* Changed by JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+}
+
+.rate-limit-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border: none;
+    color: white;
+}
+
+.rate-limit-content p {
+    color: #eee;
+    font-size: 1.1rem;
+}
+
+.rate-limit-content .countdown {
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 1.5rem 0;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+}
